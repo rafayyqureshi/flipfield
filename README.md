@@ -2,7 +2,7 @@
  
 **Find the tipping point.** Drop a probe on a trained model. See the nearest move that flips its vote and where the other models disagree.
 
-[Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
+[Live demo](https://flipfield-rafay.netlify.app/) · [Technical notes](GUIDE.md) · [Release notes](RELEASE.md)
 
 ![Flipfield workspace](preview.webp)
 
