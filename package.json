@@ -1,0 +1,12 @@
+{
+  "name": "flipfield",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drop a probe on a trained model. See the nearest move that flips its vote and where the other models disagree.",
+  "scripts": {
+    "test": "node --test tests/metrics.test.cjs tests/experiment.test.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

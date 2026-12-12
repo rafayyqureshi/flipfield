@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Flipfield · Rafay Qureshi</title>
+    <meta
+      name="description"
+      content="Drop a probe on a trained model. See the nearest move that flips its vote and where the other models disagree."
+    />
+    <link rel="stylesheet" href="desk.css" />
+  </head>
+  <body style="--hi: #c6aeff">
+    <header>
+      <a class="brand" href="./"><i></i>Flipfield</a>
+      <nav>
+        <a class="repo" href="https://github.com/rafayyqureshi/flipfield"
+          >GitHub ↗︎</a
+        ><a href="lab.html">Train models ↗︎</a>
+      </nav>
+    </header>
+    <main>
+      <div class="top">
+        <div>
+          <div class="k">N° 05 &nbsp; / &nbsp; Counterfactual search</div>
+          <h1>Find the tipping point.</h1>
+        </div>
+        <p>
+          Drop a probe on a trained model. See the nearest move that flips its
+          vote and where the other models disagree.
+        </p>
+      </div>
+      <div class="desk">
+        <section class="scene">
+          <div class="meta">
+            <span id="title"></span
+            ><output aria-live="polite" id="status"></output>
+          </div>
+          <div class="display">
+            <canvas
+              id="stage"
+              width="960"
+              height="500"
+              aria-label="Counterfactual search visualization"
+            ></canvas>
+            <div id="extra"></div>
+          </div>
+          <div class="tools" id="tools"></div>
+        </section>
+        <aside class="ctrl" id="ctrl"></aside>
+      </div>
+      <details>
+        <summary>How it works &amp; limitations</summary>
+        <p>
+          Search runs on a bounded 71 by 71 lattice, with a second refinement
+          near the winning sample. Nearest means the best tested point by
+          Euclidean distance, not a guaranteed continuous optimum. Predictions
+          are model scores and imply no causality.
+        </p>
+        <br /><a
+          href="https://github.com/rafayyqureshi/flipfield/blob/main/GUIDE.md"
+          style="color: #c6aeff"
+          >Read the train models guide ↗︎</a
+        >
+      </details>
+    </main>
+    <footer>
+      <a href="https://github.com/rafayyqureshi">Rafay Qureshi ↗︎</a
+      ><span>Local processing · No API key</span
+      ><a href="https://github.com/rafayyqureshi/flipfield">Source code ↗︎</a>
+    </footer>
+    <script src="stats.js"></script>
+    <script src="engine.js"></script>
+    <script src="core.js"></script>
+    <script src="desk.js"></script>
+    <script src="tool.js"></script>
+  </body>
+</html>

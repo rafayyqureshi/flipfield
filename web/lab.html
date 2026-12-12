@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ModelArena · Classification studio</title>
+    <link rel="stylesheet" href="./base.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <i data-ico="boxes"></i>ModelArena
+          <span class="badge">Classification studio</span>
+        </div>
+        <div class="tools">
+          <button id="help" data-ico="circle-help" aria-label="How it works">
+            <span>How it works</span></button
+          ><button id="export" data-ico="download" aria-label="Export metrics">
+            <span>Export metrics</span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Compare classifiers</h1>
+          <p>
+            Fit three models to the same split. Explore how each makes a
+            decision.
+          </p>
+        </div>
+        <div class="tools">
+          <select id="data" aria-label="Dataset">
+            <option value="rings">Synthetic · Rings</option>
+            <option value="xor">Synthetic · XOR</option>
+            <option value="line">Synthetic · Linear</option></select
+          ><button id="import" data-ico="upload">Load CSV</button>
+        </div>
+      </div>
+      <section class="models" id="models"></section>
+      <div class="cols">
+        <div class="stack">
+          <div class="card">
+            <div class="head">
+              <div>
+                <h2 id="chartName">Decision surface</h2>
+                <small id="split"></small>
+              </div>
+              <div class="tabs">
+                <button id="surface" class="active">Boundary</button
+                ><button id="roc">ROC</button>
+              </div>
+            </div>
+            <div class="pad">
+              <canvas
+                height="680"
+                width="1300"
+                id="plot"
+                aria-label="Classification plot"
+              ></canvas>
+              <div id="plotinfo" class="muted top"></div>
+            </div>
+          </div>
+          <div class="card pad">
+            <div class="row wrap">
+              <h2>Predict a row</h2>
+              <button id="example" class="mini">Next test row</button>
+            </div>
+            <form id="predict">
+              <div id="inputs"></div>
+              <button class="primary top">Score row</button>
+            </form>
+            <div id="out" class="top"></div>
+          </div>
+        </div>
+        <aside class="stack">
+          <section class="pad card">
+            <div class="row">
+              <h2>Evaluation</h2>
+              <span id="type" class="tag"></span>
+            </div>
+            <label class="label"
+              ><div class="row">
+                Decision threshold <output id="cutText"></output>
+              </div>
+              <input
+                type="range"
+                id="cut"
+                min=".05"
+                max=".95"
+                step=".01"
+                value=".5"
+            /></label>
+            <div class="confusion" id="conf"></div>
+            <div id="metrics"></div>
+          </section>
+          <section class="card pad">
+            <h2>Training controls</h2>
+            <form id="train">
+              <label class="label"
+                >Holdout fraction<select id="ratio" class="full">
+                  <option value=".2">20%</option>
+                  <option value=".25" selected>25%</option>
+                  <option value=".35">35%</option>
+                </select></label
+              >
+              <div class="flex">
+                <label class="label"
+                  >Max depth<input
+                    class="full"
+                    id="depth"
+                    required
+                    type="number"
+                    min="1"
+                    max="10"
+                    value="5" /></label
+                ><label class="label"
+                  >Neighbors<input
+                    class="full"
+                    id="k"
+                    required
+                    type="number"
+                    min="1"
+                    max="21"
+                    value="9"
+                /></label>
+              </div>
+              <label class="label"
+                >Split seed<input
+                  id="seed"
+                  min="1"
+                  max="99999"
+                  required
+                  type="number"
+                  class="full"
+                  value="23" /></label
+              ><button class="primary full top" data-ico="play">
+                Train models
+              </button>
+            </form>
+          </section>
+        </aside>
+      </div>
+      <input hidden id="file" type="file" accept=".csv" />
+    </main>
+    <dialog id="modal"></dialog>
+    <div id="msg" role="status"></div>
+    <script src="./icons.js"></script>
+    <script src="./utils.js"></script>
+    <script src="./stats.js"></script>
+    <script src="./engine.js"></script>
+    <script src="./app.js"></script>
+  <div style="text-align:center;padding:24px;font:14px sans-serif"><a href="./" style="color:inherit">← Back to Flipfield</a></div></body>
+</html>
